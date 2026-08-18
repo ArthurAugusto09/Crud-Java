@@ -5,7 +5,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.geometry.Insets?>
 
-<AnchorPane prefHeight="550.0" prefWidth="700.0" style="-fx-background-color: #18181b; -fx-base: #18181b;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.template.MainController">
+<AnchorPane prefHeight="550.0" prefWidth="700.0" style="-fx-background-color: #18181b; -fx-base: #18181b;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.template.controller.MainController">
     <children>
         <Label layoutX="40.0" layoutY="25.0" text="GERENCIAR STREAMERS" textFill="#a970ff">
             <font><Font name="System Bold" size="24.0" /></font>
