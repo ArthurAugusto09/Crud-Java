@@ -1,4 +1,4 @@
-package com.template.streamer;
+package com.template.service;
 
 import com.template.model.dao.StreamerDAO;
 import com.template.model.dto.StreamerDTO;

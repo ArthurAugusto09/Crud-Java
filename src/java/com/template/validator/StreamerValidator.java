@@ -1,8 +1,8 @@
-package com.template.streamer;
+package com.template.validator;
 
 import com.template.model.dto.StreamerDTO;
 
-public class ValidarStreamer {
+public class StreamerValidator {
 
     public boolean validar(StreamerDTO streamer) {
 

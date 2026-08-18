@@ -1,9 +1,9 @@
 package com.template.controller;
 
 import com.template.util.DialogUtil;
-import com.template.streamer.ServicoStreamer;
+import com.template.service.ServicoStreamer;
 import com.template.model.dto.StreamerDTO;
-import com.template.streamer.ValidarStreamer;
+import com.template.validator.StreamerValidator;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -30,7 +30,7 @@ public class MainController {
     private int idEditando = -1;
 
     private final ServicoStreamer servicoStreamer = new ServicoStreamer();
-    private final ValidarStreamer validadorStreamer = new ValidarStreamer();
+    private final StreamerValidator validadorStreamer = new StreamerValidator();
 
     @FXML
     public void initialize() {
