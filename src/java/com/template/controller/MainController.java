@@ -26,8 +26,6 @@ public class MainController {
     @FXML private TableColumn<StreamerDTO, String> colPlataforma;
     @FXML private TableColumn<StreamerDTO, Integer> colSeguidores;
 
-    private int idEditando = -1;
-
     private final StreamerService streamerService = new StreamerService();
 
     @FXML
@@ -60,12 +58,7 @@ public class MainController {
     @FXML
     private void salvar() {
 
-        StreamerDTO streamer = streamerService.montarDTO(
-                txtNome.getText(),
-                txtConteudo.getText(),
-                cbPlataforma.getValue(),
-                spSeguidores.getEditor().getText()
-        );
+        StreamerDTO streamer = obterStreamerDosCampos();
 
         if (!streamerService.validar(streamer)) {
             DialogUtil.erro(
@@ -93,21 +86,19 @@ public class MainController {
     @FXML
     private void editar() {
 
-        if (idEditando == -1) {
+        StreamerDTO selecionado =
+                tblStreamer.getSelectionModel().getSelectedItem();
+
+        if (selecionado == null) {
             DialogUtil.erro(
                     "Selecione um streamer para editar."
             );
             return;
         }
 
-        StreamerDTO streamer = streamerService.montarDTO(
-                txtNome.getText(),
-                txtConteudo.getText(),
-                cbPlataforma.getValue(),
-                spSeguidores.getEditor().getText()
-        );
+        StreamerDTO streamer = obterStreamerDosCampos();
 
-        streamer.setId(idEditando);
+        streamer.setId(selecionado.getId());
 
         if (!streamerService.validar(streamer)) {
             DialogUtil.erro(
@@ -135,7 +126,10 @@ public class MainController {
     @FXML
     private void deletar() {
 
-        if (idEditando == -1) {
+        StreamerDTO selecionado =
+                tblStreamer.getSelectionModel().getSelectedItem();
+
+        if (selecionado == null) {
             DialogUtil.erro(
                     "Selecione um streamer para excluir."
             );
@@ -148,7 +142,7 @@ public class MainController {
         }
 
         try {
-            streamerService.deletar(idEditando);
+            streamerService.deletar(selecionado.getId());
 
             DialogUtil.sucesso(
                     "Excluído com sucesso!"
@@ -165,12 +159,12 @@ public class MainController {
 
     @FXML
     private void limpar() {
+
         txtNome.clear();
         txtConteudo.clear();
         cbPlataforma.setValue(null);
         spSeguidores.getValueFactory().setValue(0);
 
-        idEditando = -1;
         tblStreamer.getSelectionModel().clearSelection();
 
         btnSalvar.setDisable(false);
@@ -182,14 +176,22 @@ public class MainController {
 
     @FXML
     private void carregarCampos() {
-        StreamerDTO selecionado = tblStreamer.getSelectionModel().getSelectedItem();
+
+        StreamerDTO selecionado =
+                tblStreamer.getSelectionModel().getSelectedItem();
 
         if (selecionado != null) {
-            idEditando = selecionado.getId();
 
             txtNome.setText(selecionado.getNome());
-            txtConteudo.setText(selecionado.getConteudo());
-            cbPlataforma.setValue(selecionado.getPlataforma());
+
+            txtConteudo.setText(
+                    selecionado.getConteudo()
+            );
+
+            cbPlataforma.setValue(
+                    selecionado.getPlataforma()
+            );
+
             spSeguidores.getValueFactory().setValue(
                     selecionado.getSeguidores()
             );
@@ -201,6 +203,7 @@ public class MainController {
     }
 
     private void configurarTabela() {
+
         colId.setCellValueFactory(
                 new PropertyValueFactory<>("id")
         );
@@ -223,8 +226,11 @@ public class MainController {
     }
 
     private void carregarTabela() {
+
         try {
-            ArrayList<StreamerDTO> lista = streamerService.listar();
+
+            ArrayList<StreamerDTO> lista =
+                    streamerService.listar();
 
             tblStreamer.setItems(
                     FXCollections.observableArrayList(lista)
@@ -235,6 +241,7 @@ public class MainController {
             );
 
         } catch (SQLException e) {
+
             DialogUtil.erro(
                     "Erro ao carregar os streamers."
             );
