@@ -2,26 +2,23 @@ package com.template.validator;
 
 import com.template.model.dto.StreamerDTO;
 
+import java.util.List;
+
 public class StreamerValidator {
+
+    private final List<Validador<String>> validadores;
+
+    public StreamerValidator( List<Validador<String>> validadores) {
+        this.validadores = validadores;
+    }
 
     public boolean validar(StreamerDTO streamer) {
 
-        if (streamer.getNome() == null
-                || streamer.getNome().trim().isEmpty()) {
+        for (Validador<String> validador : validadores) {
 
-            return false;
-        }
-
-        if (streamer.getConteudo() == null
-                || streamer.getConteudo().trim().isEmpty()) {
-
-            return false;
-        }
-
-        if (streamer.getPlataforma() == null
-                || streamer.getPlataforma().trim().isEmpty()) {
-
-            return false;
+            if (!validador.validar(validador.getValor())) {
+                return false;
+            }
         }
 
         return true;
@@ -29,22 +26,11 @@ public class StreamerValidator {
 
     public String mensagemErro(StreamerDTO streamer) {
 
-        if (streamer.getNome() == null
-                || streamer.getNome().trim().isEmpty()) {
+        for (Validador<String> validador : validadores) {
 
-            return "O nome é obrigatório.";
-        }
-
-        if (streamer.getConteudo() == null
-                || streamer.getConteudo().trim().isEmpty()) {
-
-            return "O conteúdo é obrigatório.";
-        }
-
-        if (streamer.getPlataforma() == null
-                || streamer.getPlataforma().trim().isEmpty()) {
-
-            return "A plataforma é obrigatória.";
+            if (!validador.validar(validador.getValor())) {
+                return validador.getMensagemErro();
+            }
         }
 
         return "";

@@ -1,6 +1,7 @@
 package com.template.validator;
 
-public class ConteudoValidator implements Validador<String> {
+public class ConteudoValidator
+        implements Validador<String> {
 
     private final String valor;
 
@@ -10,7 +11,8 @@ public class ConteudoValidator implements Validador<String> {
 
     @Override
     public boolean validar(String valor) {
-        return this.valor != null && !this.valor.matches(".*\\d.*");
+        return valor != null &&
+                !valor.matches(".*\\d.*");
     }
 
     @Override
