@@ -4,7 +4,6 @@ import com.template.model.dao.StreamerDAO;
 import com.template.model.dto.StreamerDTO;
 import com.template.validator.CampoObrigatorioValidator;
 import com.template.validator.ConteudoValidator;
-import com.template.validator.StreamerValidator;
 import com.template.validator.Validador;
 
 import java.sql.SQLException;
@@ -16,7 +15,11 @@ public class StreamerService {
 
     private final StreamerDAO streamerDAO = new StreamerDAO();
 
-    public StreamerDTO montarDTO( String nome, String conteudo, String plataforma, String seguidores) {
+    public StreamerDTO montarDTO(
+            String nome,
+            String conteudo,
+            String plataforma,
+            String seguidores) {
 
         StreamerDTO streamer = new StreamerDTO();
 
@@ -25,7 +28,8 @@ public class StreamerService {
         streamer.setPlataforma(plataforma);
 
         try {
-            streamer.setSeguidores( Integer.parseInt(seguidores)
+            streamer.setSeguidores(
+                    Integer.parseInt(seguidores)
             );
         } catch (NumberFormatException e) {
             streamer.setSeguidores(0);
@@ -36,34 +40,58 @@ public class StreamerService {
 
     public boolean validar(StreamerDTO streamer) {
 
-        StreamerValidator validator = criarValidador(streamer);
+        List<Validador<String>> validadores =
+                criarValidadores(streamer);
 
-        return validator.validar(streamer);
+        for (Validador<String> validador : validadores) {
+
+            if (!validador.validar(validador.getValor())) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public String mensagemErro(StreamerDTO streamer) {
 
-        StreamerValidator validator = criarValidador(streamer);
+        List<Validador<String>> validadores =
+                criarValidadores(streamer);
 
-        return validator.mensagemErro(streamer);
+        for (Validador<String> validador : validadores) {
+
+            if (!validador.validar(validador.getValor())) {
+                return validador.getMensagemErro();
+            }
+        }
+
+        return "";
     }
 
-    private StreamerValidator criarValidador(
+    private List<Validador<String>> criarValidadores(
             StreamerDTO streamer) {
 
-        List<Validador<String>> validadores =
-                Arrays.asList(
+        return Arrays.asList(
 
-                        new CampoObrigatorioValidator( "Nome", streamer.getNome() ),
+                new CampoObrigatorioValidator(
+                        "Nome",
+                        streamer.getNome()
+                ),
 
-                        new CampoObrigatorioValidator( "Conteúdo", streamer.getConteudo() ),
+                new CampoObrigatorioValidator(
+                        "Conteúdo",
+                        streamer.getConteudo()
+                ),
 
-                        new ConteudoValidator( streamer.getConteudo() ),
+                new ConteudoValidator(
+                        streamer.getConteudo()
+                ),
 
-                        new CampoObrigatorioValidator( "Plataforma", streamer.getPlataforma() )
-                );
-
-        return new StreamerValidator(validadores);
+                new CampoObrigatorioValidator(
+                        "Plataforma",
+                        streamer.getPlataforma()
+                )
+        );
     }
 
     public void cadastrar(StreamerDTO streamer)
