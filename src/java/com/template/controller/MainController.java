@@ -3,7 +3,14 @@ package com.template.controller;
 import com.template.Validacao.Validacao;
 import com.template.model.dao.StreamerDAO;
 import com.template.model.dto.StreamerDTO;
+<<<<<<< Updated upstream
+=======
+import com.template.service.StreamerService;
+import com.template.service.IStreamerService;
+>>>>>>> Stashed changes
 import com.template.util.DialogUtil;
+import com.template.validator.IStreamerValidator;
+import com.template.validator.StreamerValidator;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -27,6 +34,7 @@ public class MainController {
     @FXML
     private TextField txtConteudo;
 
+<<<<<<< Updated upstream
     @FXML
     private ComboBox<String> cbPlataforma;
 
@@ -70,6 +78,19 @@ public class MainController {
     private TableColumn<StreamerDTO, Integer> colSeguidores;
 
     private int idEditando = -1;
+=======
+    private final IStreamerService streamerService;
+    private final IStreamerValidator streamerValidator;
+
+    public MainController() {
+        this(new StreamerService(), new StreamerValidator());
+    }
+
+    public MainController(IStreamerService streamerService, IStreamerValidator streamerValidator) {
+        this.streamerService = streamerService;
+        this.streamerValidator = streamerValidator;
+    }
+>>>>>>> Stashed changes
 
     @FXML
     public void initialize() {
@@ -87,6 +108,7 @@ public class MainController {
         colSeguidores.setCellValueFactory(new PropertyValueFactory<>("seguidores"));
     }
 
+<<<<<<< Updated upstream
     private void configurarPlataforma() {
         cbPlataforma.setItems(
                 FXCollections.observableArrayList(
@@ -96,6 +118,10 @@ public class MainController {
                         "Kick",
                         "Outra"
                 )
+=======
+        spSeguidores.setValueFactory(
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 999999999, 0)
+>>>>>>> Stashed changes
         );
     }
 
@@ -109,6 +135,7 @@ public class MainController {
 
         spSeguidores.setValueFactory(valueFactory);
 
+<<<<<<< Updated upstream
         spSeguidores.getEditor().textProperty().addListener(
                 (observable, oldValue, newValue) -> {
 
@@ -118,10 +145,20 @@ public class MainController {
                     }
                 }
         );
+=======
+        spSeguidores.getEditor().textProperty().addListener((obs, oldValue, newValue) -> {
+            if (!newValue.matches("\\d*")) {
+                spSeguidores.getEditor().setText(newValue.replaceAll("[^\\d]", ""));
+            }
+        });
+
+        limpar();
+>>>>>>> Stashed changes
     }
 
     @FXML
     private void salvar() {
+<<<<<<< Updated upstream
 
         if (!Validacao.validarPreenchimento(
                 txtNome.getText(),
@@ -135,6 +172,21 @@ public class MainController {
 
         if (!Validacao.validarValor(seguidores)) {
             return;
+=======
+        StreamerDTO streamer = obterStreamerDosCampos();
+
+        if (!streamerValidator.validar(streamer)) {
+            DialogUtil.erro(streamerValidator.mensagemErro(streamer));
+            return;
+        }
+
+        try {
+            streamerService.cadastrar(streamer);
+            DialogUtil.sucesso("Cadastrado com sucesso!");
+            limpar();
+        } catch (SQLException e) {
+            DialogUtil.erro("Erro ao cadastrar o streamer.");
+>>>>>>> Stashed changes
         }
 
         StreamerDTO streamer = montarDTO();
@@ -153,6 +205,7 @@ public class MainController {
 
     @FXML
     private void editar() {
+<<<<<<< Updated upstream
         if (idEditando == -1) {
             DialogUtil.exibirErro(
                     "Erro",
@@ -181,11 +234,36 @@ public class MainController {
         );
 
         limpar();
+=======
+        StreamerDTO selecionado = tblStreamer.getSelectionModel().getSelectedItem();
+
+        if (selecionado == null) {
+            DialogUtil.erro("Selecione um streamer para editar.");
+            return;
+        }
+
+        StreamerDTO streamer = obterStreamerDosCampos();
+        streamer.setId(selecionado.getId());
+
+        if (!streamerValidator.validar(streamer)) {
+            DialogUtil.erro(streamerValidator.mensagemErro(streamer));
+            return;
+        }
+
+        try {
+            streamerService.editar(streamer);
+            DialogUtil.sucesso("Editado com sucesso!");
+            limpar();
+        } catch (SQLException e) {
+            DialogUtil.erro("Erro ao editar o streamer.");
+        }
+>>>>>>> Stashed changes
     }
 
 
     @FXML
     private void deletar() {
+<<<<<<< Updated upstream
         if (idEditando == -1) {
             DialogUtil.exibirErro(
                     "Erro",
@@ -212,6 +290,26 @@ public class MainController {
         );
 
         limpar();
+=======
+        StreamerDTO selecionado = tblStreamer.getSelectionModel().getSelectedItem();
+
+        if (selecionado == null) {
+            DialogUtil.erro("Selecione um streamer para excluir.");
+            return;
+        }
+
+        if (!DialogUtil.confirmar("Tem certeza que deseja excluir este streamer?")) {
+            return;
+        }
+
+        try {
+            streamerService.deletar(selecionado.getId());
+            DialogUtil.sucesso("Excluído com sucesso!");
+            limpar();
+        } catch (SQLException e) {
+            DialogUtil.erro("Erro ao excluir o streamer.");
+        }
+>>>>>>> Stashed changes
     }
 
 
@@ -240,11 +338,25 @@ public class MainController {
 
     @FXML
     private void carregarCampos() {
+<<<<<<< Updated upstream
         StreamerDTO selecionado =
                 tblStreamer.getSelectionModel().getSelectedItem();
 
         if (selecionado == null) {
             return;
+=======
+        StreamerDTO selecionado = tblStreamer.getSelectionModel().getSelectedItem();
+
+        if (selecionado != null) {
+            txtNome.setText(selecionado.getNome());
+            txtConteudo.setText(selecionado.getConteudo());
+            cbPlataforma.setValue(selecionado.getPlataforma());
+            spSeguidores.getValueFactory().setValue(selecionado.getSeguidores());
+
+            btnSalvar.setDisable(true);
+            btnEditar.setDisable(false);
+            btnDeletar.setDisable(false);
+>>>>>>> Stashed changes
         }
 
         idEditando = selecionado.getId();
@@ -263,6 +375,7 @@ public class MainController {
         lblMensagem.setText("");
     }
 
+<<<<<<< Updated upstream
     private StreamerDTO montarDTO() {
         StreamerDTO streamer = new StreamerDTO();
 
@@ -313,6 +426,32 @@ public class MainController {
 
         lblContador.setText(
                 "Total: " + lista.size() + " streamers"
+=======
+    private void configurarTabela() {
+        colId.setCellValueFactory(new PropertyValueFactory<>("id"));
+        colNome.setCellValueFactory(new PropertyValueFactory<>("nome"));
+        colConteudo.setCellValueFactory(new PropertyValueFactory<>("conteudo"));
+        colPlataforma.setCellValueFactory(new PropertyValueFactory<>("plataforma"));
+        colSeguidores.setCellValueFactory(new PropertyValueFactory<>("seguidores"));
+    }
+
+    private void carregarTabela() {
+        try {
+            ArrayList<StreamerDTO> lista = streamerService.listar();
+            tblStreamer.setItems(FXCollections.observableArrayList(lista));
+            lblContador.setText("Total: " + lista.size() + " streamers");
+        } catch (SQLException e) {
+            DialogUtil.erro("Erro ao carregar os streamers.");
+        }
+    }
+
+    private StreamerDTO obterStreamerDosCampos() {
+        return streamerService.montarDTO(
+                txtNome.getText(),
+                txtConteudo.getText(),
+                cbPlataforma.getValue(),
+                spSeguidores.getEditor().getText()
+>>>>>>> Stashed changes
         );
     }
 }
