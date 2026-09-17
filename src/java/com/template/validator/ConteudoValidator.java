@@ -1,6 +1,6 @@
 package com.template.validator;
 
-public class ConteudoValidator implements Validador<String> {
+public class ConteudoValidator implements Validator<String> {
 
     private final String valor;
 
@@ -10,8 +10,8 @@ public class ConteudoValidator implements Validador<String> {
 
     @Override
     public boolean validar(String valor) {
-        // Aceita apenas letras (com acentos) e espaços
-        return valor != null && valor.trim().matches("^[a-zA-A-ÿ\\s]+$");
+        return valor != null && valor.trim().matches("^[a-zA-ZÀ-ÿ\\s]+$"
+        );
     }
 
     @Override

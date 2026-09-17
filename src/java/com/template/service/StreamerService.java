@@ -11,11 +11,20 @@ public class StreamerService implements IStreamerService {
     private final StreamerDAO streamerDAO = new StreamerDAO();
 
     @Override
-    public StreamerDTO montarDTO(String nome, String conteudo, String plataforma, String seguidores) {
+    public StreamerDTO montarDTO(
+            String nome,
+            String conteudo,
+            String plataforma,
+            String seguidores) {
+
         StreamerDTO streamer = new StreamerDTO();
+
         streamer.setNome(nome);
         streamer.setConteudo(conteudo);
         streamer.setPlataforma(plataforma);
+        streamer.setSeguidores(
+                Integer.parseInt(seguidores)
+        );
 
         return streamer;
     }

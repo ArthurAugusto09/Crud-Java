@@ -9,34 +9,56 @@ public class StreamerValidator implements IStreamerValidator {
 
     @Override
     public boolean validar(StreamerDTO streamer) {
-        List<Validador<String>> validadores = criarValidadores(streamer);
 
-        for (Validador<String> validador : validadores) {
-            if (!validador.validar(validador.getValor())) {
+        List<Validator<String>> Validadores = criarValidadores(streamer);
+
+        for (Validator<String> Validator : Validadores) {
+
+            if (!Validator.validar(Validator.getValor())) {
                 return false;
             }
         }
+
         return true;
     }
 
     @Override
     public String mensagemErro(StreamerDTO streamer) {
-        List<Validador<String>> validadores = criarValidadores(streamer);
 
-        for (Validador<String> validador : validadores) {
-            if (!validador.validar(validador.getValor())) {
-                return validador.getMensagemErro();
+        List<Validator<String>> Validadores = criarValidadores(streamer);
+
+        for (Validator<String> Validator : Validadores) {
+
+            if (!Validator.validar(Validator.getValor())) {
+                return Validator.getMensagemErro();
             }
         }
+
         return "";
     }
 
-    private List<Validador<String>> criarValidadores(StreamerDTO streamer) {
+    private List<Validator<String>> criarValidadores(
+            StreamerDTO streamer) {
+
         return Arrays.asList(
-                new CampoObrigatorioValidator("Nome", streamer.getNome()),
-                new CampoObrigatorioValidator("Conteúdo", streamer.getConteudo()),
-                new ConteudoValidator(streamer.getConteudo()),
-                new CampoObrigatorioValidator("Plataforma", streamer.getPlataforma())
+                new CamposObrigatoriosValidator(
+                        "Nome",
+                        streamer.getNome()
+                ),
+
+                new CamposObrigatoriosValidator(
+                        "Conteúdo",
+                        streamer.getConteudo()
+                ),
+
+                new ConteudoValidator(
+                        streamer.getConteudo()
+                ),
+
+                new CamposObrigatoriosValidator(
+                        "Plataforma",
+                        streamer.getPlataforma()
+                )
         );
     }
 }
